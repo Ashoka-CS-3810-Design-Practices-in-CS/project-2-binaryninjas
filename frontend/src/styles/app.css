@@ -17,8 +17,8 @@
   --navy: #F2CACA;
   --navy-2: #E8B0B0;
   --navy-soft: #FBEAEA;
-  --gold: #b8873b;
-  --gold-soft: #f6ead3;
+  --gold: #B22222;
+  --gold-soft: #FBE7E7;
   --red: #a63a32;
   --red-soft: #f7e2df;
   --amber: #a36a12;
@@ -219,7 +219,7 @@ tr.overdue td { background: #fdf3f1; }
 .banner.error { background: var(--red-soft); border-color: #e9c1bc; color: #7c2a24; }
 .banner.info { background: var(--navy-soft); border-color: #c9d3e8; color: var(--navy); }
 .banner.success { background: var(--green-soft); border-color: #c4dccb; color: var(--green); }
-.banner.warn { background: var(--amber-soft); border-color: #ecd5a6; color: #6f4a0d; }
+.banner.warn { background: var(--amber-soft); border-color: #eca6a6; color: #6f4a0d; }
 .empty { text-align: center; padding: 40px 20px; color: var(--ink-2); }
 .empty .glyph { font-size: 2.2rem; margin-bottom: 8px; opacity: .6; }
 .empty h3 { margin-bottom: 6px; }
@@ -237,20 +237,112 @@ tr.overdue td { background: #fdf3f1; }
 .notif:not(.unread) .nd { background: transparent; }
 
 /* ---------------- goal / streak ---------------- */
-.goal-card { background: linear-gradient(135deg, var(--navy) 0%, #ff817f 100%); color: #1b0202; border: 0; }
-.goal-card h3, .goal-card .muted { color: #110202; }
-.goal-ring { --p: 0; width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(hsl(42, 100%, 3%) calc(var(--p) * 1%), rgba(255,255,255,.14) 0); display: grid; place-items: center; flex-shrink: 0; }
-.goal-ring > div { width: 94px; height: 94px; border-radius: 50%; background: #e18994; display: grid; place-items: center; text-align: center; line-height: 1.1; }
-.goal-ring strong { font-family: var(--serif); font-size: 1.6rem; display: block; }
-.flame { font-size: 1.4rem; }
-.week { display: flex; gap: 8px; }
-.week .d { flex: 1; text-align: center; font-size: .72rem; }
-.week .d i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; margin: 0 auto 4px; background: rgba(255,255,255,.12); font-style: normal; font-weight: 700; }
-.week .d.met i { background: #0b0801; color: var(--navy); }
-.light .week .d i { background: var(--paper-2); color: var(--ink-3); }
-.light .week .d.met i { background: var(--gold); color: #fff; }
-.nag { position: sticky; top: 65px; z-index: 15; background: var(--gold-soft); border-bottom: 1px solid #171000; padding: 10px 32px; display: flex; align-items: center; gap: 12px; font-size: .9rem; color: #5c4214; }
+.goal-card {
+  background: linear-gradient(135deg, #FBE7E7 0%, #F4B7B7 100%);
+  color: #1b0202;
+  border: 0;
+}
 
+.goal-card h3,
+.goal-card .muted {
+  color: #110202;
+}
+
+.goal-ring {
+  --p: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #8B1A1A calc(var(--p) * 1%),
+    rgba(255,255,255,.45) 0
+  );
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.goal-ring > div {
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: #F4CACA;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.goal-ring strong {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  display: block;
+}
+
+.flame {
+  font-size: 1.4rem;
+}
+
+.week {
+  display: flex;
+  gap: 8px;
+}
+
+.week .d {
+  flex: 1;
+  text-align: center;
+  font-size: .72rem;
+}
+
+.week .d i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin: 0 auto 4px;
+  background: rgba(255,255,255,.45);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.week .d.met i {
+  background: #8B1A1A;
+  color: #fff;
+}
+
+.light .week .d i {
+  background: #FBE7E7;
+  color: #701515;
+}
+
+.light .week .d.met i {
+  background: #B22222;
+  color: #fff;
+}
+
+.nag {
+  position: sticky;
+  top: 65px;
+  z-index: 15;
+  background: #FBE7E7;
+  border-bottom: 1px solid #E8B0B0;
+  padding: 10px 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .9rem;
+  color: #701515;
+}
+.goal-card button {
+  background: #D95353;
+  color: #fff;
+  border: none;
+}
+
+.goal-card button:hover {
+  background: #B22222;
+}
 /* ---------------- login ---------------- */
 .login { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 100vh; background: var(--surface); }
 .login-art { margin: 16px; border-radius: 28px; background: #B22222; color: #fff; padding: 56px; display: flex; flex-direction: column; position: relative; overflow: hidden; }

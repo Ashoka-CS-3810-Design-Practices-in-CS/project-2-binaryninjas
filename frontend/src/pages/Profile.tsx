@@ -67,8 +67,8 @@ export default function Profile() {
           <div className="card stack">
             <h3>Quick links</h3>
             <Link to="/wishlist">♡ Wishlist ({s.wishlist})</Link>
-            <Link to="/notifications">🔔 Notifications ({s.unreadNotifications} unread)</Link>
-            <Link to="/goals">🔥 Daily reading goal ({u.dailyPageGoal} pages)</Link>
+            <Link to="/notifications">Notifications ({s.unreadNotifications} unread)</Link>
+            <Link to="/goals">Daily reading goal ({u.dailyPageGoal} pages)</Link>
             <Link to="/recommendations">✦ Recommendations</Link>
           </div>
         </div>

@@ -49,7 +49,30 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; font-weight: 700; color: var(--green-2); }
 
 /* ---------------- layout ---------------- */
-.shell { display: grid; grid-template-columns: var(--sidebar) 1fr; min-height: 100%; }
+/* ---------------- layout ---------------- */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--green);
+  color: #e9efe9;
+  padding: 22px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  width: var(--sidebar);
+  min-width: var(--sidebar);
+  flex-shrink: 0;
+  transition: width 0.3s ease, min-width 0.3s ease;
+}
 .sidebar { background: var(--green); color: #e9efe9; padding: 22px 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; color: #fff; }
 .brand-mark { width: 36px; height: 36px; border-radius: 10px; background: #f7f3ea; display: grid; place-items: center; color: var(--green); font-family: var(--serif); font-weight: 700; font-size: 1.15rem; }
@@ -62,7 +85,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav-link .ico { width: 18px; text-align: center; opacity: .9; }
 .nav-link .count { margin-left: auto; background: var(--gold); color: #fff; border-radius: 999px; font-size: .7rem; padding: 1px 7px; font-weight: 700; }
 .sidebar-foot { margin-top: auto; padding: 14px 10px 0; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .82rem; }
-.main { min-width: 0; display: flex; flex-direction: column; }
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+}
 .topbar { position: sticky; top: 0; z-index: 20; background: rgba(247, 243, 234, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 12px 32px; display: flex; align-items: center; gap: 16px; }
 .topbar form { flex: 1; max-width: 560px; }
 .content { padding: 28px 32px 60px; max-width: 1320px; width: 100%; }
@@ -273,7 +302,9 @@ tr.overdue td { background: #fdf3f1; }
   .split, .desk { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
-  .shell { grid-template-columns: 1fr; }
+  .shell {
+    display: block;
+  }
   .sidebar { position: fixed; left: 0; top: 0; z-index: 60; width: 270px; transform: translateX(-100%); transition: transform .25s; }
   .sidebar.open { transform: none; box-shadow: var(--shadow-lg); }
   .menu-btn { display: grid; }
@@ -292,3 +323,66 @@ tr.overdue td { background: #fdf3f1; }
 }
 @media (max-width: 420px) { .g4 { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Smooth sidebar collapse */
+.sidebar {
+  transition: width 0.3s ease, min-width 0.3s ease,
+              transform 0.3s ease;
+  overflow-x: hidden;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  transition: width 0.3s ease;
+}
+
+/* Desktop collapsed sidebar */
+@media (min-width: 861px) {
+  .shell.sidebar-collapsed .sidebar {
+    width: 76px;
+    min-width: 76px;
+  }
+
+  .shell.sidebar-collapsed .sidebar .brand {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .shell.sidebar-collapsed .sidebar .brand > div:last-child,
+  .shell.sidebar-collapsed .sidebar .nav-section,
+  .shell.sidebar-collapsed .sidebar .sidebar-foot,
+  .shell.sidebar-collapsed .sidebar .nav-link span:not(.ico) {
+    display: none;
+  }
+
+  .shell.sidebar-collapsed .sidebar .nav-link {
+    justify-content: center;
+    padding: 14px 0;
+    font-size: 0;
+  }
+
+  .shell.sidebar-collapsed .sidebar .nav-link .ico {
+    font-size: 20px;
+  }
+}
+
+/* Mobile sidebar */
+@media (max-width: 860px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 60;
+    width: 270px;
+    min-width: 270px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}

@@ -1,30 +1,59 @@
 
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { FormEvent, ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Bell as BellIcon } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
+import { Target } from 'lucide-react';
+
 import { api } from '../api/client';
 import type { Goal, Notification } from '../api/types';
 import { roleLabel, useAuth } from '../auth/AuthContext';
 import { timeAgo } from './ui';
 
-type Item = { to: string; label: string; ico: string; count?: number };
+type Item = {
+  to: string;
+  label: string;
+  ico: ReactNode;
+  count?: number;
+};
 
 function useNotifications() {
-  // A5 N4: poll every 60 seconds (no push)
-  return useQuery({ queryKey: ['notifications'], queryFn: () => api<{ items: Notification[]; unread: number }>('/users/me/notifications?limit=20'), refetchInterval: 60_000 });
+  // Poll every 60 seconds
+  return useQuery({
+    queryKey: ['notifications'],
+    queryFn: () =>
+      api<{ items: Notification[]; unread: number }>(
+        '/users/me/notifications?limit=20'
+      ),
+    refetchInterval: 60_000
+  });
 }
 
 export function Layout() {
   const { user, logout } = useAuth();
   const nav = useNavigate();
   const loc = useLocation();
+
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
+
   const notif = useNotifications();
   const isLib = user?.role === 'LIBRARIAN';
-  const goal = useQuery({ queryKey: ['goal'], queryFn: () => api<Goal>('/users/me/reading-goal'), enabled: !isLib });
-  const stats = useQuery({ queryKey: ['stats'], queryFn: () => api<any>('/users/me/stats'), enabled: !isLib, refetchInterval: 60_000 });
+
+  const goal = useQuery({
+    queryKey: ['goal'],
+    queryFn: () => api<Goal>('/users/me/reading-goal'),
+    enabled: !isLib
+  });
+
+  const stats = useQuery({
+    queryKey: ['stats'],
+    queryFn: () => api<any>('/users/me/stats'),
+    enabled: !isLib,
+    refetchInterval: 60_000
+  });
 
   useEffect(() => setOpen(false), [loc.pathname]);
 
@@ -32,7 +61,7 @@ export function Layout() {
     { to: '/', label: 'Dashboard', ico: '◐' },
     { to: '/catalogue', label: 'Catalogue', ico: '⌕' },
     { to: '/recommendations', label: 'For you', ico: '✦' },
-    { to: '/goals', label: 'Reading goal', ico: '◎' },
+    { to: '/goals', label: 'Reading goal', ico: '◎' }
   ];
 
   const mine: Item[] = [
@@ -41,7 +70,7 @@ export function Layout() {
     { to: '/holds', label: 'My Holds', ico: '◆', count: stats.data?.readyHolds || undefined },
     { to: '/wishlist', label: 'Wishlist', ico: '♡' },
     { to: '/lists', label: 'Reading Lists', ico: '☰' },
-    { to: '/lists/discover', label: 'Discover Lists', ico: '◎' },
+    { to: '/lists/discover', label: 'Discover Lists', ico: '◎' }
   ];
 
   const lib: Item[] = [
@@ -49,22 +78,36 @@ export function Layout() {
     { to: '/circulation', label: 'Circulation Desk', ico: '⇄' },
     { to: '/manage', label: 'Catalogue Mgmt', ico: '✎' },
     { to: '/members', label: 'Members & Policy', ico: '👥' },
-    { to: '/analytics', label: 'Analytics', ico: '▥' },
+    { to: '/analytics', label: 'Analytics', ico: '▥' }
   ];
 
   const libBrowse: Item[] = [
     { to: '/catalogue', label: 'Catalogue', ico: '⌕' },
-    { to: '/lists/discover', label: 'Discover Lists', ico: '◎' },
+    { to: '/lists/discover', label: 'Discover Lists', ico: '◎' }
   ];
 
   const account: Item[] = [
-    { to: '/notifications', label: 'Notifications', ico: '🔔', count: notif.data?.unread || undefined },
-    { to: '/profile', label: 'Profile', ico: '◯' },
+    {
+      to: '/notifications',
+      label: 'Notifications',
+      ico: <BellIcon size={15} strokeWidth={1.8} color="white" />,
+      count: notif.data?.unread || undefined
+    },
+    { to: '/profile', label: 'Profile', ico: '◯' }
   ];
 
   const link = (i: Item) => (
-    <NavLink key={i.to} to={i.to} end={i.to === '/' || i.to === '/lists'} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-      <span className="ico" aria-hidden>{i.ico}</span>{i.label}{i.count ? <span className="count">{i.count}</span> : null}
+    <NavLink
+      key={i.to}
+      to={i.to}
+      end={i.to === '/' || i.to === '/lists'}
+      className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+    >
+      <span className="ico" aria-hidden="true">
+        {i.ico}
+      </span>
+      {i.label}
+      {i.count ? <span className="count">{i.count}</span> : null}
     </NavLink>
   );
 
@@ -73,7 +116,11 @@ export function Layout() {
     nav(`/catalogue?q=${encodeURIComponent(q)}`);
   };
 
-  const showNag = !isLib && goal.data && !goal.data.completedToday && loc.pathname !== '/goals';
+  const showNag =
+    !isLib &&
+    goal.data &&
+    !goal.data.completedToday &&
+    loc.pathname !== '/goals';
 
   return (
     <div className={`shell ${collapsed ? 'sidebar-collapsed' : ''}`}>
@@ -107,11 +154,21 @@ export function Layout() {
         {account.map(link)}
 
         <div className="sidebar-foot">
-          <div style={{ fontWeight: 700, color: '#fff' }}>{user?.fullName}</div>
-          <div style={{ opacity: .7 }}>{roleLabel[user!.role]} · {user?.memberCode}</div>
+          <div style={{ fontWeight: 700, color: '#fff' }}>
+            {user?.fullName}
+          </div>
+
+          <div style={{ opacity: .7 }}>
+            {roleLabel[user!.role]} · {user?.memberCode}
+          </div>
+
           <button
             className="btn sm ghost"
-            style={{ marginTop: 10, color: '#fff', borderColor: 'rgba(255,255,255,.3)' }}
+            style={{
+              marginTop: 10,
+              color: '#fff',
+              borderColor: 'rgba(255,255,255,.3)'
+            }}
             onClick={async () => {
               await logout();
               nav('/login');
@@ -154,24 +211,38 @@ export function Layout() {
           <div className="spacer" />
 
           {!isLib && goal.data && (
-            <Link to="/goals" className="pill gold" title="Reading streak" style={{ fontSize: '.85rem', padding: '5px 12px' }}>
-              🔥 {goal.data.streak}
+            <Link
+              to="/goals"
+              className="pill gold"
+              title="Reading streak"
+              style={{ fontSize: '.85rem', padding: '5px 12px' }}
+            >
+              <BookOpen size={17} strokeWidth={1.8} color="#8B1A1A" />
+            {goal.data.streak}
+              {goal.data.streak}
             </Link>
           )}
 
-          <Bell items={notif.data?.items ?? []} unread={notif.data?.unread ?? 0} />
+          <Bell
+            items={notif.data?.items ?? []}
+            unread={notif.data?.unread ?? 0}
+          />
         </header>
 
         {showNag && (
           <div className="nag" role="status">
-            <span className="flame">🔥</span>
+            <span className="flame"><Target size={20} strokeWidth={1.8} color="#8B1A1A" /></span>
+
             <span style={{ flex: 1 }}>
               <b>{goal.data!.remaining} pages to go today.</b>{' '}
               {goal.data!.streak > 0
                 ? `Don't break your ${goal.data!.streak}-day streak!`
                 : 'Start a streak today.'}
             </span>
-            <Link to="/goals" className="btn sm navy">Log reading</Link>
+
+            <Link to="/goals" className="btn sm navy">
+              Log reading
+            </Link>
           </div>
         )}
 
@@ -183,29 +254,47 @@ export function Layout() {
   );
 }
 
-function Bell({ items, unread }: { items: Notification[]; unread: number }) {
+function Bell({
+  items,
+  unread
+}: {
+  items: Notification[];
+  unread: number;
+}) {
   const [open, setOpen] = useState(false);
+
   const ref = useRef<HTMLDivElement>(null);
   const qc = useQueryClient();
   const nav = useNavigate();
 
   const read = useMutation({
-    mutationFn: (id: number) => api(`/notifications/${id}/read`, { method: 'POST' }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['notifications'] })
+    mutationFn: (id: number) =>
+      api(`/notifications/${id}/read`, { method: 'POST' }),
+    onSuccess: () =>
+      qc.invalidateQueries({ queryKey: ['notifications'] })
   });
 
   const readAll = useMutation({
-    mutationFn: () => api('/notifications/read-all', { method: 'POST' }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['notifications'] })
+    mutationFn: () =>
+      api('/notifications/read-all', { method: 'POST' }),
+    onSuccess: () =>
+      qc.invalidateQueries({ queryKey: ['notifications'] })
   });
 
   useEffect(() => {
     const h = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (
+        ref.current &&
+        !ref.current.contains(e.target as Node)
+      ) {
+        setOpen(false);
+      }
     };
 
     document.addEventListener('mousedown', h);
-    return () => document.removeEventListener('mousedown', h);
+
+    return () =>
+      document.removeEventListener('mousedown', h);
   }, []);
 
   return (
@@ -216,24 +305,48 @@ function Bell({ items, unread }: { items: Notification[]; unread: number }) {
         aria-label={`Notifications, ${unread} unread`}
         aria-expanded={open}
       >
-        🔔
-        {unread > 0 && <span className="dot">{unread > 9 ? '9+' : unread}</span>}
+        <BellIcon
+          size={21}
+          strokeWidth={1.7}
+          color="#8B1A1A"
+        />
+
+        {unread > 0 && (
+          <span className="dot">
+            {unread > 9 ? '9+' : unread}
+          </span>
+        )}
       </button>
 
       {open && (
         <div className="dropdown">
-          <div className="card-head" style={{ padding: '14px 16px 0' }}>
+          <div
+            className="card-head"
+            style={{ padding: '14px 16px 0' }}
+          >
             <h3>Notifications</h3>
+
             {unread > 0 && (
-              <button className="btn link sm" onClick={() => readAll.mutate()}>
+              <button
+                className="btn link sm"
+                onClick={() => readAll.mutate()}
+              >
                 Mark all read
               </button>
             )}
           </div>
 
-          <div style={{ maxHeight: 400, overflowY: 'auto', marginTop: 8 }}>
+          <div
+            style={{
+              maxHeight: 400,
+              overflowY: 'auto',
+              marginTop: 8
+            }}
+          >
             {items.length === 0 && (
-              <div className="empty" style={{ padding: 24 }}>You're all caught up.</div>
+              <div className="empty" style={{ padding: 24 }}>
+                You're all caught up.
+              </div>
             )}
 
             {items.slice(0, 8).map(n => (
@@ -242,15 +355,26 @@ function Bell({ items, unread }: { items: Notification[]; unread: number }) {
                 className={`notif ${!n.isRead ? 'unread' : ''}`}
                 onClick={() => {
                   if (!n.isRead) read.mutate(n.id);
+
                   setOpen(false);
+
                   if (n.link) nav(n.link);
                 }}
               >
                 <span className="nd" />
+
                 <div>
-                  <div style={{ fontWeight: 600, fontSize: '.9rem' }}>{n.title}</div>
-                  <div className="muted" style={{ fontSize: '.84rem' }}>{n.message}</div>
-                  <div className="faint">{timeAgo(n.createdAt)}</div>
+                  <div style={{ fontWeight: 600, fontSize: '.9rem' }}>
+                    {n.title}
+                  </div>
+
+                  <div className="muted" style={{ fontSize: '.84rem' }}>
+                    {n.message}
+                  </div>
+
+                  <div className="faint">
+                    {timeAgo(n.createdAt)}
+                  </div>
                 </div>
               </div>
             ))}
@@ -259,7 +383,13 @@ function Bell({ items, unread }: { items: Notification[]; unread: number }) {
           <Link
             to="/notifications"
             onClick={() => setOpen(false)}
-            style={{ display: 'block', padding: 12, textAlign: 'center', borderTop: '1px solid var(--line)', fontWeight: 600 }}
+            style={{
+              display: 'block',
+              padding: 12,
+              textAlign: 'center',
+              borderTop: '1px solid var(--line)',
+              fontWeight: 600
+            }}
           >
             View all notifications
           </Link>

@@ -478,3 +478,28 @@ tr.overdue td { background: #fdf3f1; }
     transform: translateX(0);
   }
 }
+
+button.btn.goal-update-btn {
+  background-color: #8B1A1A !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  transition: background-color 0.15s ease;
+}
+
+/* When clicked / pressed */
+button.btn.goal-update-btn:active {
+  background-color: #f88b8b !important;
+  color: #FFFFFF !important;
+}
+
+/* Keep dark red when disabled */
+button.btn.goal-update-btn:disabled {
+  background-color: #8B1A1A !important;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.member-id {
+  background-color: #8B1A1A !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}

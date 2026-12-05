@@ -32,7 +32,7 @@ export default function Profile() {
           <div className="eyebrow">{roleLabel[u.role]}</div>
           <h1>{u.fullName}</h1>
           <p className="muted">{u.email} · {u.department ?? 'Ashoka University'}</p>
-          <div className="row" style={{ marginTop: 8 }}><span className="pill navy mono">Member ID {u.memberCode}</span><Status s={u.status} />{p.data.policy && <span className="pill grey">Loan period {p.data.policy.loanDays} days · up to {p.data.policy.maxLoans} books · {rupees(p.data.policy.finePerDay)}/day fine</span>}</div>
+          <div className="row" style={{ marginTop: 8 }}><span className="pill member-id mono">Member ID {u.memberCode}</span><Status s={u.status} />{p.data.policy && <span className="pill grey">Loan period {p.data.policy.loanDays} days · up to {p.data.policy.maxLoans} books · {rupees(p.data.policy.finePerDay)}/day fine</span>}</div>
         </div>
       </div>
       {u.status === 'SUSPENDED' && <div className="banner error">⚠ Your account is suspended. You can't borrow or place new holds; waiting holds keep their place in the queue.</div>}
@@ -40,7 +40,7 @@ export default function Profile() {
         <Stat label="Books borrowed (all time)" value={s.booksBorrowed} tone="accent" />
         <Stat label="On loan now" value={s.activeLoans} sub={s.overdueLoans ? `${s.overdueLoans} overdue` : 'None overdue'} to="/loans" />
         <Stat label="Active holds" value={s.activeHolds} to="/holds" />
-        <Stat label="Unpaid fines" value={rupees(s.unpaidFines)} tone="navy" to="/my-library?tab=fines" />
+        <Stat label="Unpaid fines" value={rupees(s.unpaidFines)} tone="accent" to="/my-library?tab=fines" />
       </div>}
       <div className="split">
         <div className="stack" style={{ gap: 18 }}>
@@ -56,7 +56,7 @@ export default function Profile() {
             </div>
           )}
           <div className="card">
-            <div className="card-head"><div><h2>Reading interests</h2><p className="faint">Used by your recommendations. Subjects follow the library's Dewey classification.</p></div><button className="btn" disabled={!changed || save.isPending} onClick={() => save.mutate()}>{save.isPending ? 'Saving…' : 'Save interests'}</button></div>
+            <div className="card-head"><div><h2>Reading interests</h2><p className="faint">Used by your recommendations. Subjects follow the library's Dewey classification.</p></div><button className="btn goal-update-btn" disabled={!changed || save.isPending} onClick={() => save.mutate()}>{save.isPending ? 'Saving…' : 'Save interests'}</button></div>
             <div>{subjects.data?.filter(x => (x.ddcCode ?? '').length > 3).map(x => <button key={x.id} type="button" onClick={() => toggle(x.id)} className={`pill ${picked.has(x.id) ? 'green' : 'grey'}`} style={{ border: 0, cursor: 'pointer', margin: '0 6px 8px 0', padding: '6px 12px', fontSize: '.82rem' }} aria-pressed={picked.has(x.id)}>{picked.has(x.id) ? '✓ ' : '+ '}{x.name}</button>)}</div>
           </div>
         </div>

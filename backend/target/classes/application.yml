@@ -1,0 +1,40 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/ashoka_library?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USERNAME:library}
+    password: ${DB_PASSWORD:library123}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB      # the 2 MB cover limit is enforced (with a clear message) in MediaService
+      max-request-size: 6MB
+  cache:
+    type: caffeine
+    cache-names: recommendations
+    caffeine:
+      spec: maximumSize=5000,expireAfterWrite=10m   # A5 §5.5: 10-minute Caffeine cache
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Asia/Kolkata
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production-this-is-a-long-development-secret-key-0123456789}
+    access-minutes: 15        # A5 §3.1: 15-minute access token
+    refresh-days: 7
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  storage:
+    provider: local           # local | s3 (S3 adapter is a documented extension point)
+    local-dir: ${STORAGE_DIR:./uploads}
+    signed-url-minutes: 15
+  seed-demo-data: ${SEED_DEMO:true}
+  zone: Asia/Kolkata
+
+logging:
+  level:
+    edu.ashoka.library: INFO

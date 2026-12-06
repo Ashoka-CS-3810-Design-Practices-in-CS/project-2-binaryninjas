@@ -131,8 +131,7 @@ export function Layout() {
         <Link to="/" className="brand" style={{ textDecoration: 'none' }}>
           <div className="brand-mark">A</div>
           <div>
-            <strong>Ashoka Library</strong>
-            <span>Discovery &amp; Circulation</span>
+            <strong> Reading Nook</strong>
           </div>
         </Link>
 
@@ -240,7 +239,7 @@ export function Layout() {
                 : 'Start a streak today.'}
             </span>
 
-            <Link to="/goals" className="btn sm navy">
+            <Link to="/goals" className="btn goal-update-btn ">
               Log reading
             </Link>
           </div>

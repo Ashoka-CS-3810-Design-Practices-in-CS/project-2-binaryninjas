@@ -56,9 +56,9 @@ function MemberDashboard() {
       <div className="grid g4">
         {stats.isLoading ? Array.from({ length: 4 }).map((_, i) => <div key={i} className="card"><Skeleton n={2} /></div>) : <>
           <Stat label="Books on loan" value={s?.activeLoans ?? 0} sub={s?.dueSoon ? `${s.dueSoon} due in the next 3 days` : 'Nothing due soon'} tone="accent" to="/loans" />
-          <Stat label="Active holds" value={s?.activeHolds ?? 0} sub={`${s?.readyHolds ?? 0} ready · max 5`} to="/holds" />
-          <Stat label="Wishlist" value={s?.wishlist ?? 0} sub="Saved for later" to="/wishlist" />
-          <Stat label="Unpaid fines" value={rupees(s?.unpaidFines)} sub={role === 'RESEARCHER' || role === 'PROFESSOR' ? 'Extended loan period applies' : 'Pay at the desk'} tone="navy" to="/profile" />
+          <Stat label="Active holds" value={s?.activeHolds ?? 0} sub={`${s?.readyHolds ?? 0} ready · max 5`} to="/holds" tone="accent" />
+          <Stat label="Wishlist" value={s?.wishlist ?? 0} sub="Saved for later" to="/wishlist" tone="accent"/>
+          <Stat label="Unpaid fines" value={rupees(s?.unpaidFines)} sub={role === 'RESEARCHER' || role === 'PROFESSOR' ? 'Extended loan period applies' : 'Pay at the desk'}  to="/profile" tone="accent" />
         </>}
       </div>
 

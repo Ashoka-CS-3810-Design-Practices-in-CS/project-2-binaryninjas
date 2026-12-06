@@ -59,23 +59,22 @@ export default function Login() {
   return (
     <div className="login">
       
-<section className="login-art">
-  <div className="brand">
-    <div className="brand-mark">A</div>
-    <div>
-      <strong>Ashoka Library</strong>
-      <span>Discovery &amp; Circulation</span>
-    </div>
-  </div>
+      <section className="login-art">
 
-  <div className="reading-nook">
-    <BookFlipAnimation />
-
-    <div className="reading-nook-text">
-      <h1>Welcome to Ashoka Reading Nook</h1>
-      <p>Where every page opens a new possibility.</p>
-    </div>
+<div className="brand">
+  <div className="brand-mark">
+    <img src="/ashoka-logo.webp" alt="Ashoka University logo" />
   </div>
+</div>
+
+<div className="reading-nook">
+  <BookFlipAnimation />
+
+  <div className="reading-nook-text">
+    <h1>Welcome to Ashoka Reading Nook</h1>
+  </div>
+</div>
+
 </section>
 
 

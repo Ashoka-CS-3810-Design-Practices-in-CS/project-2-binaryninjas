@@ -38,8 +38,8 @@ export default function Profile() {
       {u.status === 'SUSPENDED' && <div className="banner error">⚠ Your account is suspended. You can't borrow or place new holds; waiting holds keep their place in the queue.</div>}
       {u.role !== 'LIBRARIAN' && <div className="grid g4">
         <Stat label="Books borrowed (all time)" value={s.booksBorrowed} tone="accent" />
-        <Stat label="On loan now" value={s.activeLoans} sub={s.overdueLoans ? `${s.overdueLoans} overdue` : 'None overdue'} to="/loans" />
-        <Stat label="Active holds" value={s.activeHolds} to="/holds" />
+        <Stat label="On loan now" value={s.activeLoans} sub={s.overdueLoans ? `${s.overdueLoans} overdue` : 'None overdue'} to="/loans" tone="accent" />
+        <Stat label="Active holds" value={s.activeHolds} to="/holds" tone="accent"/>
         <Stat label="Unpaid fines" value={rupees(s.unpaidFines)} tone="accent" to="/my-library?tab=fines" />
       </div>}
       <div className="split">

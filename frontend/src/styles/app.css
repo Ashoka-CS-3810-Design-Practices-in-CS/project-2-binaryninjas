@@ -345,7 +345,7 @@ tr.overdue td { background: #fdf3f1; }
 }
 /* ---------------- login ---------------- */
 .login { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 100vh; background: var(--surface); }
-.login-art { margin: 16px; border-radius: 28px; background: #B22222; color: #fff; padding: 56px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.login-art { margin: 16px; border-radius: 28px; background: #8B1A1A; color: #fff; padding: 56px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
 .login-art h1 { color: #fff; font-size: clamp(3rem, 6vw, 5rem); line-height: .98; margin: auto 0 20px; letter-spacing: -.03em; }
 .login-art p { max-width: 440px; font-size: 1.08rem; opacity: .88; }
 .shelf { display: flex; align-items: flex-end; gap: 8px; margin-top: 48px; border-bottom: 3px solid rgba(255,255,255,.7); height: 150px; }
@@ -502,4 +502,21 @@ button.btn.goal-update-btn:disabled {
   background-color: #8B1A1A !important;
   color: #FFFFFF !important;
   border: none !important;
+}
+
+.brand-mark {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
 }

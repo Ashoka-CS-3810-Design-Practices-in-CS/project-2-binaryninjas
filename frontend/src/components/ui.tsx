@@ -63,7 +63,18 @@ export function BookGrid({ books, loading, count = 10 }: { books?: Card[]; loadi
 
 export const STATUS_LABEL: Record<string, string> = { AVAILABLE: 'Available', ON_LOAN: 'On loan', RESERVED: 'Reserved', WITHDRAWN: 'Withdrawn', WAITING: 'Waiting', READY: 'Ready', FULFILLED: 'Fulfilled', EXPIRED: 'Expired', CANCELLED: 'Cancelled', ACTIVE: 'Active', RETURNED: 'Returned', SUSPENDED: 'Suspended', UNPAID: 'Unpaid', PAID: 'Paid', WAIVED: 'Waived', PRIVATE: 'Private', SHARED: 'Shared', PUBLIC: 'Public', OWNER: 'Owner', EDITOR: 'Editor', VIEWER: 'Viewer' };
 const STATUS_TONE: Record<string, string> = { AVAILABLE: 'green', ON_LOAN: 'navy', RESERVED: 'gold', WITHDRAWN: 'grey', WAITING: 'navy', READY: 'green', FULFILLED: 'grey', EXPIRED: 'red', CANCELLED: 'grey', ACTIVE: 'green', RETURNED: 'grey', SUSPENDED: 'red', UNPAID: 'red', PAID: 'green', WAIVED: 'grey', PRIVATE: 'grey', SHARED: 'navy', PUBLIC: 'green', OWNER: 'gold', EDITOR: 'navy', VIEWER: 'grey' };
-const STATUS_ICON: Record<string, string> = { AVAILABLE: '●', ON_LOAN: '↗', RESERVED: '◆', WITHDRAWN: '✕', READY: '✓', EXPIRED: '!', UNPAID: '!', PRIVATE: '🔒', SHARED: '👥', PUBLIC: '🌐' };
+const STATUS_ICON: Record<string, string> = {
+  AVAILABLE: '◯',
+  ON_LOAN: '⟶',
+  RESERVED: '◇',
+  WITHDRAWN: '⊗',
+  READY: '✓',
+  EXPIRED: '⌛',
+  UNPAID: 'ⓘ',
+  PRIVATE: '⌑',
+  SHARED: '⇄',
+  PUBLIC: '◎',
+};
 export function Status({ s, children }: { s: CopyStatus | string; children?: ReactNode }) {
   return <span className={`pill ${STATUS_TONE[s] ?? 'grey'}`}>{STATUS_ICON[s] && <span aria-hidden>{STATUS_ICON[s]}</span>}{children ?? STATUS_LABEL[s] ?? s}</span>;
 }

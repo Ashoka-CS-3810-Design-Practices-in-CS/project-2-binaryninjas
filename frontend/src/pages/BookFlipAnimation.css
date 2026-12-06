@@ -274,3 +274,27 @@
     animation: none;
   }
 }
+
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.brand-mark {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.brand-mark img {
+  display: block;
+  width: 150px; /* Adjust size */
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+}

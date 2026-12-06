@@ -7,12 +7,12 @@ import BookFlipAnimation from './BookFlipAnimation';
 import './BookFlipAnimation.css';
 
 const DEMO = [
-  { email: 'student@ashoka.edu.in', role: 'Student', name: 'Arjun' },
-  { email: 'professor@ashoka.edu.in', role: 'Professor', name: 'Prof. PPD' },
-  { email: 'researcher@ashoka.edu.in', role: 'Researcher', name: 'Dr. Soumyadip' },
-  { email: 'staff@ashoka.edu.in', role: 'University Staff', name: 'Roshini' },
-  { email: 'librarian@ashoka.edu.in', role: 'Librarian', name: 'Saransh' },
-  { email: 'diya.kapoor@ashoka.edu.in', role: 'Student', name: 'Bhumi' },
+  { email: 'student@ashoka.edu.in', role: 'Student', name: 'Aarav Sharma' },
+  { email: 'professor@ashoka.edu.in', role: 'Professor', name: 'Prof. Anita' },
+  { email: 'researcher@ashoka.edu.in', role: 'Researcher', name: 'Dr.Rohan Das' },
+  { email: 'staff@ashoka.edu.in', role: 'University Staff', name: 'Neha Verma' },
+  { email: 'librarian@ashoka.edu.in', role: 'Librarian', name: 'Meera Iyer' },
+  { email: 'diya.kapoor@ashoka.edu.in', role: 'Student', name: 'Diya Kapoor' },
 ];
 
 export default function Login() {

@@ -77,7 +77,7 @@ export function Layout() {
     { to: '/', label: 'Dashboard', ico: '◐' },
     { to: '/circulation', label: 'Circulation Desk', ico: '⇄' },
     { to: '/manage', label: 'Catalogue Mgmt', ico: '✎' },
-    { to: '/members', label: 'Members & Policy', ico: '👥' },
+    { to: '/members', label: 'Members & Policy', ico: '⚯' },
     { to: '/analytics', label: 'Analytics', ico: '▥' }
   ];
 

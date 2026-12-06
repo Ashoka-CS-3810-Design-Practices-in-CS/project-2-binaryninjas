@@ -37,8 +37,55 @@ function PolicyRow({ p }: { p: any }) {
   const qc = useQueryClient();
   const toast = useToast();
   const [f, setF] = useState(p);
+
   const dirty = JSON.stringify(f) !== JSON.stringify(p);
-  const save = useMutation({ mutationFn: () => api(`/policies/${p.role}`, { method: 'PUT', body: { ...f, loanDays: Number(f.loanDays), maxLoans: Number(f.maxLoans), finePerDay: Number(f.finePerDay), maxFine: Number(f.maxFine) } }), onSuccess: () => { toast(`${roleLabel[p.role]} policy saved`); qc.invalidateQueries({ queryKey: ['policies'] }); }, onError: e => toast(errMsg(e), 'error') });
-  const num = (k: string) => <input className="input" style={{ width: 100 }} type="number" value={f[k]} onChange={e => setF({ ...f, [k]: e.target.value })} aria-label={`${k} for ${p.role}`} />;
-  return <tr><td><b>{roleLabel[p.role]}</b></td><td>{num('loanDays')}</td><td>{num('maxLoans')}</td><td>{num('finePerDay')}</td><td>{num('maxFine')}</td><td><button className="btn sm" disabled={!dirty || save.isPending} onClick={() => save.mutate()}>Save</button></td></tr>;
+
+  const save = useMutation({
+    mutationFn: () =>
+      api(`/policies/${p.role}`, {
+        method: 'PUT',
+        body: {
+          ...f,
+          loanDays: Number(f.loanDays),
+          maxLoans: Number(f.maxLoans),
+          finePerDay: Number(f.finePerDay),
+          maxFine: Number(f.maxFine),
+        },
+      }),
+    onSuccess: () => {
+      toast(`${roleLabel[p.role]} policy saved`);
+      qc.invalidateQueries({ queryKey: ['policies'] });
+    },
+    onError: e => toast(errMsg(e), 'error'),
+  });
+
+  const num = (k: string) => (
+    <input
+      className="input"
+      style={{ width: 100 }}
+      type="number"
+      value={f[k]}
+      onChange={e => setF({ ...f, [k]: e.target.value })}
+      aria-label={`${k} for ${p.role}`}
+    />
+  );
+
+  return (
+    <tr>
+      <td><b>{roleLabel[p.role]}</b></td>
+      <td>{num('loanDays')}</td>
+      <td>{num('maxLoans')}</td>
+      <td>{num('finePerDay')}</td>
+      <td>{num('maxFine')}</td>
+      <td>
+        <button
+          className="btn goal-update-btn"
+          disabled={!dirty || save.isPending}
+          onClick={() => save.mutate()}
+        >
+          {save.isPending ? 'Saving...' : 'Save'}
+        </button>
+      </td>
+    </tr>
+  );
 }

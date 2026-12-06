@@ -47,7 +47,7 @@ export default function BookDetails() {
           <div className="row">
             {!isLib && <button className={`btn ${b.inWishlist ? 'ghost' : ''}`} onClick={() => wish.mutate(!b.inWishlist)} disabled={wish.isPending}>{b.inWishlist ? '♥ In wishlist' : '♡ Add to wishlist'}</button>}
             <button className="btn ghost" onClick={() => setListOpen(true)}>☰ Add to reading list</button>
-            {isLib && <Link className="btn navy" to={`/manage/books/${b.id}`}>✎ Edit in catalogue</Link>}
+            {isLib && <Link className="btn goal-update-btn" to={`/manage/books/${b.id}`}>✎ Edit in catalogue</Link>}
           </div>
           <dl className="kv">
             <dt>Call number</dt><dd className="mono">{[...new Set(all.map(c => c.callNumber).filter(Boolean))].join(', ') || '—'}</dd>

@@ -25,9 +25,9 @@ export default function LibrarianDashboard() {
       <div className="grid g4">
         {!s ? Array.from({ length: 4 }).map((_, i) => <div key={i} className="card"><Skeleton n={2} /></div>) : <>
           <Stat label="Titles (books)" value={s.books} sub={`${s.editions} editions · ${s.authors} authors`} tone="accent" to="/manage" />
-          <Stat label="Physical copies" value={s.copies} sub={`${s.importedCopies} from the official catalogue`} />
-          <Stat label="Overdue loans" value={s.overdueLoans} sub={`${s.activeLoans} active loans · ${s.dueToday} due today`} tone="navy" to="/circulation?tab=overdue" />
-          <Stat label="Active holds" value={s.activeHolds} sub={`${s.readyHolds} on the pickup shelf · ${s.waitingHolds} waiting`} to="/circulation?tab=ready" />
+          <Stat label="Physical copies" value={s.copies} sub={`${s.importedCopies} from the official catalogue`} tone="accent" />
+          <Stat label="Overdue loans" value={s.overdueLoans} sub={`${s.activeLoans} active loans · ${s.dueToday} due today`} tone="accent" to="/circulation?tab=overdue" />
+          <Stat label="Active holds" value={s.activeHolds} sub={`${s.readyHolds} on the pickup shelf · ${s.waitingHolds} waiting`} to="/circulation?tab=ready" tone="accent"  />
         </>}
       </div>
       {s && (

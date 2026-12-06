@@ -144,3 +144,10 @@
   color: #FFF1DC !important;
   text-align: center;
 }
+
+/* Hide library photo and welcome section on mobile */
+@media (max-width: 860px) {
+  .login-art {
+    display: none !important;
+  }
+}

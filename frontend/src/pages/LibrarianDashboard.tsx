@@ -40,7 +40,7 @@ export default function LibrarianDashboard() {
             <span style={{ width: `${cs.WITHDRAWN / total * 100}%`, background: '#9aa09b' }} />
           </div>
           <div className="row" style={{ marginTop: 12, gap: 22, fontSize: '.88rem' }}>
-            {[['Available', cs.AVAILABLE, '#2c6a50'], ['On loan (borrowed)', cs.ON_LOAN, '#1b2a4a'], ['Reserved', cs.RESERVED, '#b8873b'], ['Withdrawn', cs.WITHDRAWN, '#9aa09b']].map(([l, v, c]) =>
+            {[['Available', cs.AVAILABLE, '#2c6a50'], ['On loan (borrowed)', cs.ON_LOAN, '#b8873b'], ['Reserved', cs.RESERVED, '#b8873b'], ['Withdrawn', cs.WITHDRAWN, '#9aa09b']].map(([l, v, c]) =>
               <span key={l as string} className="row" style={{ gap: 6 }}><span style={{ width: 10, height: 10, borderRadius: 3, background: c as string }} />{l}: <b>{v as number}</b></span>)}
           </div>
         </div>

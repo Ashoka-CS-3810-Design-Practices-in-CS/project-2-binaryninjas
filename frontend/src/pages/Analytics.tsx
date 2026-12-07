@@ -30,9 +30,9 @@ export default function Analytics() {
       <div className="grid g4">
         {!s ? [1, 2, 3, 4].map(i => <div key={i} className="card"><Skeleton n={2} /></div>) : <>
           <Stat label="Books / editions / copies" value={`${s.books} / ${s.editions} / ${s.copies}`} tone="accent" />
-          <Stat label="Borrowed now" value={s.copiesByStatus.ON_LOAN} sub={`${s.overdueLoans} overdue`} />
-          <Stat label="Reserved for pickup" value={s.copiesByStatus.RESERVED} sub={`${s.activeHolds} active holds`} />
-          <Stat label="Unpaid fines" value={rupees(s.unpaidFines)} tone="navy" sub={`${s.members} members · ${s.publicLists} public lists`} />
+          <Stat label="Borrowed now" value={s.copiesByStatus.ON_LOAN} sub={`${s.overdueLoans} overdue`} tone="accent"/>
+          <Stat label="Reserved for pickup" value={s.copiesByStatus.RESERVED} sub={`${s.activeHolds} active holds`} tone="accent" />
+          <Stat label="Unpaid fines" value={rupees(s.unpaidFines)} sub={`${s.members} members · ${s.publicLists} public lists`} tone="accent" />
         </>}
       </div>
       <div className="grid g2">

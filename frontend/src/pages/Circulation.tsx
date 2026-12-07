@@ -43,7 +43,7 @@ function IssuePanel({ onDone }: { onDone(): void }) {
       <div className="card-head" style={{ marginBottom: 0 }}><h2>↗ Issue a book</h2></div>
       <div className="field"><label htmlFor="ib">Copy barcode</label><input id="ib" ref={ref} className={`input scan ${err?.field === 'barcode' ? 'invalid' : ''}`} value={barcode} onChange={e => setBarcode(e.target.value)} placeholder="Scan or type e.g. 73972" autoComplete="off" />{err?.field === 'barcode' && <span className="field-error">{err.message}</span>}</div>
       <div className="field"><label htmlFor="iu">Borrower ID</label><input id="iu" className={`input scan ${err?.field === 'borrower' ? 'invalid' : ''}`} value={borrower} onChange={e => setBorrower(e.target.value)} placeholder="Member ID (ST-1001) or email" autoComplete="off" />{err?.field === 'borrower' && <span className="field-error">{err.message}</span>}</div>
-      <button className="btn lg" disabled={!barcode.trim() || !borrower.trim() || issue.isPending}>{issue.isPending ? 'Issuing…' : 'Issue loan'}</button>
+      <button className="btn goal-update-btn" disabled={!barcode.trim() || !borrower.trim() || issue.isPending}>{issue.isPending ? 'Issuing…' : 'Issue loan'}</button>
       {err && !err.field && <div className="result bad">⚠ {err.message}</div>}
       {result && <div className="result ok" role="status"><b>✓ Issued “{result.title}”</b><div>to {result.borrower.fullName} ({result.borrower.memberCode}, {result.borrower.role.toLowerCase()})</div><div>Due <b>{fmtDate(result.dueAt)}</b> · {result.loanDays}-day loan{result.fulfilledHoldId ? ' · hold fulfilled' : ''}</div></div>}
     </form>
@@ -65,7 +65,7 @@ function ReturnPanel({ onDone }: { onDone(): void }) {
       <div className="card-head" style={{ marginBottom: 0 }}><h2>↩ Return a book</h2></div>
       <div className="field"><label htmlFor="rb">Copy barcode</label><input id="rb" className={`input scan ${err ? 'invalid' : ''}`} value={barcode} onChange={e => setBarcode(e.target.value)} placeholder="Scan the returned copy" autoComplete="off" />{err?.field === 'barcode' && <span className="field-error">{err.message}</span>}</div>
       <label className="check"><input type="checkbox" checked={damaged} onChange={e => setDamaged(e.target.checked)} />Copy is damaged — withdraw it instead of re-shelving</label>
-      <button className="btn lg navy" disabled={!barcode.trim() || ret.isPending}>{ret.isPending ? 'Processing…' : 'Check in'}</button>
+      <button className="btn goal-update-btn" disabled={!barcode.trim() || ret.isPending}>{ret.isPending ? 'Processing…' : 'Check in'}</button>
       {err && !err.field && <div className="result bad">⚠ {err.message}</div>}
       {result && (
         <div className="result ok" role="status">
@@ -99,7 +99,7 @@ function BorrowerLookup() {
       {b.error && <div style={{ marginTop: 12 }}><ErrorBanner error={b.error} /></div>}
       {b.data && (
         <div style={{ marginTop: 16 }}>
-          <div className="row"><b style={{ fontSize: '1.1rem' }}>{b.data.user.fullName}</b><span className="pill navy">{b.data.user.memberCode}</span><Status s={b.data.user.status} /><span className="faint">{b.data.user.role.toLowerCase()} · {b.data.policy.loanDays}-day loans · max {b.data.policy.maxLoans}</span><span className="spacer" />
+          <div className="row"><b style={{ fontSize: '1.1rem' }}>{b.data.user.fullName}</b><span className="pill green">{b.data.user.memberCode}</span><Status s={b.data.user.status} /><span className="pill green">{b.data.user.role.toLowerCase()} · {b.data.policy.loanDays}-day loans · max {b.data.policy.maxLoans}</span><span className="spacer" />
             {b.data.unpaidFines > 0 && <span className="pill red">Unpaid {rupees(b.data.unpaidFines)}</span>}
             {b.data.user.role !== 'LIBRARIAN' && (b.data.user.status === 'ACTIVE' ? <button className="btn sm danger" onClick={() => status.mutate('SUSPENDED')}>Suspend</button> : <button className="btn sm" onClick={() => status.mutate('ACTIVE')}>Reactivate</button>)}
           </div>

@@ -19,7 +19,7 @@ export default function CatalogueManagement() {
         <div><div className="eyebrow">Librarian</div><h1>Catalogue management</h1><p className="muted">Add and edit books, editions and physical copies. Imported records keep their original barcode, call number and accession date.</p></div>
         <Link to="/manage/new" className="btn lg">+ Add a new book</Link>
       </div>
-      {sum.data && <div className="row" style={{ gap: 8 }}><span className="pill green">{sum.data.books} books</span><span className="pill navy">{sum.data.editions} editions</span><span className="pill gold">{sum.data.copies} copies</span><span className="pill grey">{sum.data.subjects} subjects</span><span className="pill grey">{sum.data.authors} authors</span></div>}
+      {sum.data && <div className="row" style={{ gap: 8 }}><span className="pill green">{sum.data.books} books</span><span className="pill green">{sum.data.editions} editions</span><span className="pill gold">{sum.data.copies} copies</span><span className="pill grey">{sum.data.subjects} subjects</span><span className="pill grey">{sum.data.authors} authors</span></div>}
       <div className="search-input" style={{ maxWidth: 520 }}><input className="input" value={q} onChange={e => setQ(e.target.value)} placeholder="Find a record by title, author, ISBN or barcode…" aria-label="Find a record" /></div>
       {books.error ? <ErrorBanner error={books.error} retry={books.refetch} /> : !books.data ? <Skeleton n={8} h={44} /> :
         books.data.items.length === 0 ? <div className="card"><Empty title="No records found" /></div> :
